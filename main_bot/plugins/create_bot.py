@@ -32,6 +32,11 @@ async def create_bot_callback(client: Client, query: CallbackQuery):
     """Start the bot creation flow."""
     user_id = query.from_user.id
 
+    from config import OWNER_ID
+    if user_id != OWNER_ID:
+        await query.answer("❌ Security Lock: Only the Owner can create bots on this server!", show_alert=True)
+        return
+
     # Check bot limit
     bot_count = await main_db.count_user_bots(user_id)
     if bot_count >= MAX_BOTS_PER_USER:
